@@ -1,0 +1,8 @@
+spring:
+  kafka:
+    listener:
+      auto-startup: false
+
+logging:
+  level:
+    com.sportybet.jackpot: INFO

@@ -1,0 +1,58 @@
+server:
+  port: 8080
+  shutdown: graceful
+
+spring:
+  application:
+    name: jackpot-service
+  lifecycle:
+    timeout-per-shutdown-phase: 20s
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    client-id: ${spring.application.name}
+    consumer:
+      group-id: jackpot-service
+      auto-offset-reset: earliest
+      # All serializer / deserializer wiring is centralised in KafkaConfig so
+      # that ErrorHandlingDeserializer and the JSON trust list are applied.
+    producer:
+      acks: all
+      properties:
+        enable.idempotence: true
+
+jackpot:
+  kafka:
+    bets-topic: jackpot-bets
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      show-details: when_authorized
+  health:
+    livenessstate:
+      enabled: true
+    readinessstate:
+      enabled: true
+  metrics:
+    tags:
+      application: ${spring.application.name}
+  observations:
+    key-values:
+      application: ${spring.application.name}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+  api-docs:
+    path: /v3/api-docs
+
+logging:
+  level:
+    root: INFO
+    com.sportybet.jackpot: INFO

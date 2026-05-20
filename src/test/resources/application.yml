@@ -1,0 +1,27 @@
+logging:
+  level:
+    root: INFO
+    org.springframework.test: WARN
+    kafka: WARN
+    org.apache.kafka: WARN
+    org.springframework.kafka: WARN
+    org.apache.zookeeper: WARN
+    com.sportybet.jackpot: DEBUG
+
+spring:
+  application:
+    name: jackpot-service
+  kafka:
+    consumer:
+      group-id: jackpot-service-test
+      auto-offset-reset: earliest
+
+jackpot:
+  kafka:
+    bets-topic: jackpot-bets
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
